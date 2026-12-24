@@ -1,0 +1,25 @@
+(site) {
+	root * /srv
+	encode zstd gzip
+	header {
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+		-Server
+	}
+	# Fonts never change; everything else is revalidated so a new deploy shows at once.
+	@fonts path /fonts/*
+	header @fonts Cache-Control "public, max-age=31536000, immutable"
+	@rest not path /fonts/*
+	header @rest Cache-Control "no-cache"
+	file_server
+}
+
+# A domain here gets an HTTPS certificate automatically; ":80" is plain HTTP.
+{$SITE_ADDRESS::80} {
+	import site
+}
+
+# Inside the container only, for the health check.
+http://:2080 {
+	import site
+}

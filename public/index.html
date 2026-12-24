@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-art="jug">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>فال خیام</title>
+<meta name="claude:search" content="A Persian (Farsi) fortune-telling page, fal-e Khayyam: make a wish, draw a random Omar Khayyam quatrain with a short reading, and save it as a 1080 by 1920 Instagram story image. Ten illustrated moods, such as dark, plain, bold, romantic, tipsy, happy and sad, and the poem can match the mood. Also search a quatrain, add a name or date, copy the text.">
+<style>
+@font-face{font-family:Gulzar;src:url(fonts/gulzar.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Lalezar;src:url(fonts/lalezar.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Vazirmatn;src:url(fonts/vazirmatn.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{color-scheme:dark;--bg:#06434a;--field:#0a5961;--ink:#fff;--soft:#d5eef0;--hot:#ffd23f;--hotink:#1d1a10}
+:root[data-art=night]{--bg:#0b1a3c;--field:#1a2f62;--soft:#d7e0f7}
+:root[data-art=tulip]{--bg:#5e0a1c;--field:#7d1429;--soft:#ffe0e2}
+:root[data-art=dark]{--bg:#0e0b0a;--field:#33211a;--ink:#fbeed6;--soft:#e2cdb0;--hot:#ffb347}
+:root[data-art=plain]{color-scheme:light;--bg:#fff;--field:#ececec;--ink:#16110f;--soft:#57504c;--hot:#a3152f;--hotink:#fff}
+:root[data-art=bold]{--bg:#0f1c86;--field:#2438b8;--soft:#dde2ff}
+:root[data-art=love]{color-scheme:light;--bg:#ffc4cb;--field:#ffe4e6;--ink:#4d0820;--soft:#6e2038;--hot:#a30f38;--hotink:#fff}
+:root[data-art=drunk]{--bg:#2a0724;--field:#561337;--soft:#ffd9e2;--hot:#ffb84d}
+:root[data-art=happy]{color-scheme:light;--bg:#ffc928;--field:#ffe28a;--ink:#3a1400;--soft:#5a2a06;--hot:#9c0f35;--hotink:#fff}
+:root[data-art=sad]{--bg:#1f2c3b;--field:#36495c;--soft:#d3e0ec;--hot:#ffc9a3}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 Vazirmatn,Tahoma,sans-serif;overflow-x:clip}
+main{max-width:1040px;margin:auto;padding:20px max(16px,4vw) 48px;display:grid;gap:16px 48px;justify-items:center}
+#story{display:block;aspect-ratio:9/16;height:min(66vh,calc((100vw - 32px)*16/9));height:min(66svh,calc((100vw - 32px)*16/9));border-radius:14px;box-shadow:0 0 0 2px var(--field)}
+h1{font:400 40px/1.1 Lalezar,Vazirmatn,sans-serif;margin:0}
+.side{width:100%;max-width:440px;display:grid;gap:18px}
+.intro p{margin:4px 0 0;color:var(--soft)}
+button,label,summary,select{cursor:pointer}
+button,input[type=text],input[type=search]{font:inherit;min-height:48px;border-radius:10px;border:0;padding:8px 16px;color:var(--ink);background:var(--field)}
+button:hover{filter:brightness(1.12)}button:active{transform:translateY(1px)}
+button:disabled{cursor:not-allowed;opacity:.55}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+#draw{background:var(--hot);color:var(--hotink);font-weight:800;font-size:19px;min-height:58px;width:100%}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#status{margin:0;min-height:1.8em;color:var(--soft);font-size:15px}
+fieldset{border:0;margin:0;padding:0}legend,.lab{padding:0;font-weight:700;display:block;margin-bottom:6px}
+.arts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px 8px}
+.arts label{position:relative;border-radius:10px;text-align:center;font-weight:700;font-size:14px;line-height:1.9}
+.arts canvas{position:static;width:100%;height:auto;aspect-ratio:1;border-radius:8px;outline:1px solid var(--field)}
+.arts label:hover{filter:brightness(1.12)}
+.arts label:has(:checked) canvas{outline:4px solid var(--hot);outline-offset:1px}
+.arts label:has(:checked){text-decoration:underline;text-underline-offset:6px}
+.arts label:has(:focus-visible){outline:3px solid var(--ink);outline-offset:3px}
+.arts input{position:absolute;opacity:0;inset:0}[hidden]{display:none!important}#matchbox{margin-top:8px}
+input[type=text],input[type=search]{width:100%;font-size:16px}
+::placeholder{color:var(--soft);opacity:1}
+.ticks{display:flex;flex-wrap:wrap;gap:4px 24px}
+.ticks label{display:flex;gap:10px;align-items:center;min-height:44px}
+.ticks input{width:22px;height:22px;accent-color:var(--hot)}
+summary{min-height:44px;display:list-item;font-weight:700;padding-block:8px}
+.list{display:grid;gap:6px;margin-top:8px;max-height:300px;overflow-y:auto;padding:4px}
+.list button{text-align:start;font-size:15px;line-height:1.7}
+.list p{margin:4px 0;color:var(--soft)}
+footer{color:var(--soft);font-size:14px}a{color:inherit;text-underline-offset:4px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(min-width:680px){main{grid-template-columns:auto minmax(0,1fr);align-items:start;justify-content:center;padding-top:32px}
+#story{height:min(88vh,calc(46vw*16/9));position:sticky;top:24px}.side{grid-row:1/4;grid-column:2}}
+@media(max-width:679px){.intro{text-align:center}.side{display:contents}.side>*{width:100%;max-width:440px}.intro{order:0}#story{order:1}.go{order:2}.opts{order:3}footer{order:4}}
+.go,.opts{display:grid;gap:12px}.opts{gap:18px}
+</style>
+</head>
+<body>
+<main>
+<canvas id="story" width="1080" height="1920" role="img" aria-label="پیش‌نمایش استوری فال خیام"></canvas>
+<div class="side">
+  <header class="intro"><h1>فال خیام</h1><p>نیت کن، یک رباعی بگیر و استوری‌اش کن.</p></header>
+  <div class="go">
+    <button id="draw" type="button">نیت کردم، فالم را بگیر</button>
+    <div class="row"><button id="save" type="button" disabled>ذخیرهٔ استوری</button><button id="copy" type="button" disabled>کپی متن فال</button></div>
+    <p id="status" role="status"></p>
+    <div id="spoken" class="sr" aria-live="polite"></div>
+  </div>
+  <div class="opts">
+    <fieldset><legend>حال و هوای استوری</legend><div class="arts" id="arts"></div>
+      <div class="ticks" id="matchbox"><label><input type="checkbox" id="match" checked>رباعی هم به همین حال باشد</label></div></fieldset>
+    <div><label class="lab" for="who">فال به نامِ (اختیاری)</label><input type="text" id="who" maxlength="24" autocomplete="off" placeholder="مثلاً: مریم"></div>
+    <div class="ticks"><label><input type="checkbox" id="mean" checked>تعبیر روی استوری</label><label><input type="checkbox" id="date" checked>تاریخ امروز</label></div>
+    <details id="pick"><summary>انتخاب یک رباعی دلخواه</summary>
+      <label class="lab" for="q">جست‌وجو در متن یا شماره</label><input type="search" id="q" autocomplete="off" placeholder="مثلاً: کوزه"><div class="list" id="found"></div></details>
+    <details id="past"><summary>فال‌های قبلی من</summary><div class="list" id="old"></div></details>
+  </div>
+  <footer>متن رباعی‌ها از <a id="src" href="https://ganjoor.net/khayyam/robaee">گنجور</a>. تعبیرها برداشت آزاد این ابزار و برای سرگرمی است.</footer>
+</div>
+</main>
+<script src="poems.js"></script>
+<script src="art.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
