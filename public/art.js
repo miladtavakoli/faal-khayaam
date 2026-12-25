@@ -206,8 +206,30 @@ ART.sad = c => { // rain on the window, a wilted flower
   c.strokeStyle = '#26384a'; c.lineWidth = 6; c.lineJoin = 'round'; c.beginPath(); c.moveTo(400, 1615); c.lineTo(422, 1652); c.lineTo(402, 1682); c.lineTo(430, 1722); c.stroke();
   [[640, 1790, .2], [740, 1784, -.3], [842, 1792, .1]].forEach(([x, y, a], i) => { c.save(); c.translate(x, y); c.rotate(a); c.fillStyle = i % 2 ? '#8f3350' : '#c4577a'; c.beginPath(); c.ellipse(0, 0, 40, 14, 0, 0, TAU); c.fill(); c.restore(); });
 };
+
+// Minimal scenes: one flat ground, one small mark.
+const flat = (c, col) => { c.fillStyle = col; c.fillRect(0, 0, 1080, 1920); };
+const pen = (c, col, w) => { c.strokeStyle = col; c.lineWidth = w; c.lineCap = c.lineJoin = 'round'; };
+ART.line = c => { // a jug in one stroke
+  flat(c, '#f4f5f5'); pen(c, '#1b1f22', 4); c.beginPath(); c.moveTo(300, 1610); c.lineTo(500, 1610);
+  c.bezierCurveTo(440, 1575, 420, 1490, 480, 1450); c.bezierCurveTo(508, 1430, 514, 1410, 512, 1376); c.lineTo(498, 1350); c.lineTo(582, 1350); c.lineTo(568, 1376);
+  c.bezierCurveTo(566, 1410, 572, 1430, 600, 1450); c.bezierCurveTo(660, 1490, 640, 1575, 580, 1610); c.lineTo(780, 1610);
+  c.moveTo(569, 1388); c.bezierCurveTo(660, 1350, 700, 1440, 627, 1478); c.stroke();
+};
+ART.horizon = c => { // sun on the edge of the plain
+  flat(c, '#dbe7ea'); c.fillStyle = '#e4502e'; c.beginPath(); c.arc(540, 1540, 78, Math.PI, 0); c.fill();
+  pen(c, '#1d3a42', 3); c.beginPath(); c.moveTo(240, 1541); c.lineTo(840, 1541); c.stroke();
+};
+ART.moon = c => { // thin moon
+  flat(c, '#14181c'); c.fillStyle = '#f0e6c8'; c.beginPath(); c.arc(540, 1480, 62, -1.1, 1.1, true); c.arc(570, 1480, 62.7, 2.066, -2.066); c.fill();
+};
+ART.sprig = c => { // the green that grows from the clay
+  flat(c, '#e2ebdd'); pen(c, '#2c5a3c', 4); c.beginPath(); c.moveTo(540, 1620); c.bezierCurveTo(532, 1540, 552, 1460, 540, 1370); c.stroke();
+  [[1580, 1], [1530, -1], [1480, 1], [1435, -1]].forEach(([y, d], i) => { const r = 74 - i * 9; c.fillStyle = '#2c5a3c'; c.beginPath(); c.moveTo(541, y); c.quadraticCurveTo(541 + d * r * .3, y - r * .75, 541 + d * r, y - r * .7); c.quadraticCurveTo(541 + d * r * .8, y - r * .05, 541, y); c.fill(); });
+};
+ART.mono = c => { flat(c, '#8c1230'); star8(c, 540, 1480, 34, '#ffd9dc'); star8(c, 540, 1480, 15, '#8c1230'); };
 }
-// Lettering for each scene. moods: quatrains whose own mood matches it.
+// Lettering for each scene. small: set in fine type. moods: quatrains whose own mood matches it.
 const LOOK = {
   jug: { name: 'کوزه‌گری', ink: '#fff', accent: '#ffd23f' },
   night: { name: 'شب', ink: '#fff', accent: '#ffd23f' },
@@ -218,5 +240,10 @@ const LOOK = {
   love: { name: 'عاشقانه', ink: '#4d0820', accent: '#a30f38', moods: [1, 5, 15, 22, 27, 35, 39, 43, 44, 51, 83, 87, 89, 109, 113, 120, 127, 131, 147, 152, 154, 162, 169, 173, 175] },
   drunk: { name: 'مست', ink: '#fff', accent: '#ffb84d', tilt: .022, moods: [2, 3, 6, 28, 41, 42, 45, 46, 47, 52, 66, 73, 76, 81, 88, 90, 96, 99, 105, 108, 110, 116, 118, 123, 124, 126, 132, 153, 156, 158, 161, 168, 173, 178] },
   happy: { name: 'شاد', ink: '#3a1400', accent: '#9c0f35', moods: [10, 13, 18, 19, 23, 25, 37, 39, 44, 47, 61, 77, 79, 86, 92, 100, 102, 106, 116, 121, 136, 138, 148, 154, 169, 170, 175, 178] },
-  sad: { name: 'غم', ink: '#fff', accent: '#ffc9a3', moods: [12, 38, 49, 56, 57, 58, 60, 62, 63, 64, 67, 84, 85, 95, 97, 101, 104, 114, 119, 125, 134, 135, 137, 145, 149, 150, 163, 167] }
+  sad: { name: 'غم', ink: '#fff', accent: '#ffc9a3', moods: [12, 38, 49, 56, 57, 58, 60, 62, 63, 64, 67, 84, 85, 95, 97, 101, 104, 114, 119, 125, 134, 135, 137, 145, 149, 150, 163, 167] },
+  line: { name: 'خط', ink: '#1b1f22', accent: '#5b6368', small: true },
+  horizon: { name: 'افق', ink: '#16323a', accent: '#a83214', small: true },
+  moon: { name: 'هلال', ink: '#f3efe4', accent: '#d9c48c', small: true },
+  sprig: { name: 'جوانه', ink: '#1c3a27', accent: '#3b6a4a', small: true },
+  mono: { name: 'تک‌رنگ', ink: '#fff', accent: '#ffc2c8', small: true }
 };
