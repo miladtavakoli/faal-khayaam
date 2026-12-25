@@ -6,7 +6,7 @@ const plain = s => s.replace(/[\u064b-\u0652\u0670]/g, '').replace(/ي/g, 'ی').
 const P = window.POEMS.map(([n, lines, mean]) => ({ n, lines, mean, key: plain(lines.join(' ')) }));
 const byN = n => P.find(p => p.n === n);
 const KEY = 'khayyam-fal-1', still = matchMedia('(prefers-reduced-motion:reduce)');
-let S = { cur: null, art: 'jug', who: '', mean: true, date: true, match: true, fine: false, past: [], seen: [] }, frame = 0, dl = null;
+let S = { cur: null, art: 'arch', who: '', mean: true, date: true, match: true, size: 's', past: [], seen: [] }, frame = 0, dl = null;
 
 const store = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} };
 const today = () => new Intl.DateTimeFormat('fa-IR-u-ca-persian', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date());
@@ -21,8 +21,7 @@ function scene(name) {
 const tiles = small => Object.keys(LOOK).filter(k => !LOOK[k].small === !small).map(k => {
   const l = document.createElement('label'), r = document.createElement('input'), t = document.createElement('canvas'), x = t.getContext('2d');
   Object.assign(r, { type: 'radio', name: 'art', id: 'art-' + k, value: k }); t.width = t.height = 200; t.setAttribute('aria-hidden', 'true');
-  const [w, left, up] = small ? [520, 280, 1220] : [1080, 0, 840]; // minimal marks need a closer crop
-  x.scale(200 / w, 200 / w); x.translate(-left, -up); ART[k](x);
+  x.scale(200 / 1080, 200 / 1080); x.translate(0, -(LOOK[k].crop || 840)); ART[k](x);
   l.append(r, t, LOOK[k].name); return l;
 });
 $('arts').append(...tiles(false)); $('arts-min').append(...tiles(true));
@@ -39,37 +38,37 @@ function balance(text, max) {
 }
 // t runs 0..1; each piece of text fades in over its own slice.
 function paint(t = 1) {
-  const p = S.cur && byN(S.cur), { ink, accent, tilt = 0, small } = LOOK[S.art], V = 'Vazirmatn, Tahoma, sans-serif';
-  // Type sizes in canvas pixels: full, reduced on request, and the fine type of the minimal scenes.
-  const T = small ? { title: 46, sub: 28, subY: 384, poem: 50, gap: 108, top: 640, after: 112, mean: 30, lead: 50, wide: 660, by: 25, wish: 88 }
-    : S.fine ? { title: 64, sub: 31, subY: 386, poem: 56, gap: 116, top: 600, after: 114, mean: 32, lead: 53, wide: 700, by: 27, wish: 112 }
-    : { title: 84, sub: 36, subY: 396, poem: 76, gap: 142, top: 540, after: 128, mean: 39, lead: 62, wide: 820, by: 32, wish: 150 };
+  const p = S.cur && byN(S.cur), L = LOOK[S.art], { ink, accent, tilt = 0, small, fit = 900 } = L, V = 'Vazirmatn, Tahoma, sans-serif';
+  // Type sizes in canvas pixels at the finest setting; S.size scales them up.
+  const k = { s: 1, m: 1.12, l: 1.24 }[S.size] || 1;
+  const B = small ? { title: 29, sub: 23, poem: 43, gap: 92, after: 92, mean: 25, lead: 43, wide: 540, by: 22, wish: 84 }
+    : { title: 56, sub: 26, poem: 50, gap: 104, after: 100, mean: 28, lead: 47, wide: 620, by: 24, wish: 104 };
+  const T = Object.fromEntries(Object.entries(B).map(([n, v]) => [n, v * k])); T.wide = Math.min(T.wide, fit);
+  const right = L.side === 'right', x = right ? 950 : 540, head = L.head || 310, mid = L.mid || 800;
   cx.globalAlpha = 1; cx.drawImage(scene(S.art), 0, 0);
-  cx.direction = 'rtl'; cx.textAlign = 'center'; cx.textBaseline = 'alphabetic';
-  const put = (s, y, font, col, at = 0) => { cx.globalAlpha = Math.max(0, Math.min(1, (t - at) / .22)); cx.font = font; cx.fillStyle = col; cx.fillText(s, 540, y); };
+  cx.direction = 'rtl'; cx.textAlign = right ? 'right' : 'center'; cx.textBaseline = 'alphabetic';
+  const put = (s, y, font, col, at = 0) => { cx.globalAlpha = Math.max(0, Math.min(1, (t - at) / .22)); cx.font = font; cx.fillStyle = col; cx.fillText(s, x, y); };
   const body = px => `500 ${px}px ${V}`, verse = px => `${px}px Gulzar, ${V}`, who = S.who.trim();
-  put('فال خیام', 330, `${T.title}px Lalezar, ${V}`, ink);
+  put('فال خیام', head, small ? `700 ${T.title}px ${V}` : `${T.title}px Lalezar, ${V}`, ink);
   if (!p) {
-    put('نیت کن', 720, verse(T.wish), ink);
-    put('رباعی‌ات این‌جا می‌نشیند', 730 + T.wish * 1.33, body(T.mean + 3), ink);
+    put('نیت کن', mid, verse(T.wish), ink);
+    put('رباعی‌ات این‌جا می‌نشیند', mid + T.wish * 1.4, body(T.mean), ink);
     cx.globalAlpha = 1; return;
   }
   const sub = [who && 'به نامِ ' + who, S.date && today()].filter(Boolean).join('  •  ');
-  if (sub) put(sub, T.subY, body(T.sub), accent);
+  if (sub) put(sub, head + T.sub * 1.9, body(T.sub), accent);
   cx.font = verse(T.poem);
-  const size = Math.min(T.poem, T.poem * 900 / Math.max(...p.lines.map(l => cx.measureText(l).width)));
-  const gap = S.mean ? T.gap : T.gap * 1.18, top = S.mean ? T.top : T.top + 50;
+  const size = Math.min(T.poem, T.poem * fit / Math.max(...p.lines.map(l => cx.measureText(l).width)));
+  cx.font = body(T.mean);
+  const says = S.mean ? balance(p.mean, T.wide) : [], tall = 3 * T.gap + T.after + says.length * T.lead;
+  const top = Math.max(mid - tall / 2 + T.poem * .5, head + T.sub * 1.9 + T.gap * 1.25);
   p.lines.forEach((l, i) => { // a tipsy scene sways its lines
-    cx.save(); cx.translate(540, top + i * gap); cx.rotate(i % 2 ? tilt : -tilt); cx.translate(-540, -top - i * gap);
-    put(l, top + i * gap, verse(size), ink, .1 + i * .15); cx.restore();
+    const y = top + i * T.gap;
+    cx.save(); cx.translate(x, y); cx.rotate(i % 2 ? tilt : -tilt); cx.translate(-x, -y); put(l, y, verse(size), ink, .1 + i * .15); cx.restore();
   });
-  let y = top + 3 * gap + T.after;
-  if (S.mean) {
-    cx.font = body(T.mean);
-    for (const l of balance(p.mean, T.wide)) { put(l, y, body(T.mean), ink, .74); y += T.lead; }
-    y += 4;
-  }
-  put('خیام، رباعی ' + fa(p.n), y, body(T.by), accent, .78);
+  let y = top + 3 * T.gap + T.after;
+  for (const l of says) { put(l, y, body(T.mean), ink, .74); y += T.lead; }
+  put('خیام، رباعی ' + fa(p.n), y + T.by * .4, body(T.by), accent, .78);
   cx.globalAlpha = 1;
 }
 function reveal() {
@@ -93,7 +92,7 @@ function sync() {
   const p = S.cur && byN(S.cur);
   document.documentElement.dataset.art = S.art;
   $('art-' + S.art).checked = true; $('mean').checked = S.mean; $('date').checked = S.date; $('match').checked = S.match; $('matchbox').hidden = !LOOK[S.art].moods;
-  $('fine').checked = S.fine; $('finebox').hidden = !!LOOK[S.art].small;
+  $('size-' + S.size).checked = true;
   if ($('who').value !== S.who) $('who').value = S.who;
   $('draw').textContent = p ? 'یک فال دیگر بگیر' : 'نیت کردم، فالم را بگیر';
   $('save').disabled = $('copy').disabled = !p;
@@ -129,17 +128,21 @@ $('copy').onclick = async () => {
   catch { say('مرورگر اجازهٔ کپی نداد.'); }
 };
 document.querySelectorAll('[name=art]').forEach(r => r.onchange = () => { S.art = r.value; refresh(); });
+document.querySelectorAll('[name=size]').forEach(r => r.onchange = () => { S.size = r.value; refresh(); });
 $('who').oninput = e => { S.who = e.target.value; refresh(); };
-for (const k of ['mean', 'date', 'match', 'fine']) $(k).onchange = e => { S[k] = e.target.checked; refresh(); };
+for (const k of ['mean', 'date', 'match']) $(k).onchange = e => { S[k] = e.target.checked; refresh(); };
 $('q').oninput = search;
 
 function start(d) {
   let saved = d && d.art ? d : null;
   if (!saved) try { saved = JSON.parse(localStorage.getItem(KEY)); } catch {}
   if (saved) S = { ...S, ...saved };
-  if (!ART[S.art]) S.art = 'jug';
+  if (!ART[S.art]) S.art = 'arch';
+  if (!['s', 'm', 'l'].includes(S.size)) S.size = 's';
   if (!byN(S.cur)) S.cur = null;
   S.past = S.past.filter(byN); search(); sync(); paint();
+  const tile = $('art-' + S.art).parentElement, rail = tile.parentElement; // bring the chosen look into its rail's view
+  rail.scrollLeft += tile.getBoundingClientRect().right - rail.getBoundingClientRect().right + 6;
   Promise.all(['70px Gulzar', '84px Lalezar', '500 39px Vazirmatn'].map(f => document.fonts.load(f, 'فال خیام'))).catch(() => {}).then(() => paint());
 }
 const hot = window.claude?.hot;

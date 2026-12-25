@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="fa" dir="rtl" data-art="jug">
+<html lang="fa" dir="rtl" data-art="arch">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>فال خیام</title>
-<meta name="claude:search" content="A Persian (Farsi) fortune-telling page, fal-e Khayyam: make a wish, draw a random Omar Khayyam quatrain with a short reading, and save it as a 1080 by 1920 Instagram story image. Fifteen looks: illustrated moods such as dark, bold, romantic, tipsy, happy and sad, where the poem can match, and five minimal ones in fine type. Also search a quatrain, add a name or date, copy the text.">
+<meta name="claude:search" content="A Persian (Farsi) fortune-telling page, fal-e Khayyam: make a wish, draw a random Omar Khayyam quatrain with a short reading, and save it as a 1080 by 1920 Instagram story image. Twenty looks in fine, adjustable type: ten minimal ones with a single large form, and ten illustrated moods such as romantic, tipsy, happy and sad, where the poem can match. Also search a quatrain, add a name or date, copy the text.">
 <style>
 @font-face{font-family:Gulzar;src:url(fonts/gulzar.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Lalezar;src:url(fonts/lalezar.woff2) format("woff2");font-display:swap}
@@ -19,45 +19,51 @@
 :root[data-art=drunk]{--bg:#2a0724;--field:#561337;--soft:#ffd9e2;--hot:#ffb84d}
 :root[data-art=happy]{color-scheme:light;--bg:#ffc928;--field:#ffe28a;--ink:#3a1400;--soft:#5a2a06;--hot:#9c0f35;--hotink:#fff}
 :root[data-art=sad]{--bg:#1f2c3b;--field:#36495c;--soft:#d3e0ec;--hot:#ffc9a3}
-:root[data-art=line]{color-scheme:light;--bg:#f4f5f5;--field:#e0e3e4;--ink:#1b1f22;--soft:#4b5357;--hot:#1b1f22;--hotink:#fff}
-:root[data-art=horizon]{color-scheme:light;--bg:#dbe7ea;--field:#f1f7f8;--ink:#16323a;--soft:#36545c;--hot:#a83214;--hotink:#fff}
-:root[data-art=moon]{--bg:#14181c;--field:#2a3138;--ink:#f3efe4;--soft:#cfcabb;--hot:#f0e6c8}
+:root[data-art=arch]{--bg:#0b5f66;--field:#1f7178;--soft:#d5eef0;--hot:#fff;--hotink:#0c3b40}
+:root[data-art=cup]{color-scheme:light;--bg:#fff;--field:#f0ebec;--ink:#1d1114;--soft:#5e5054;--hot:#8c1230;--hotink:#fff}
+:root[data-art=dawn]{--bg:#1b2650;--field:#34406f;--soft:#dcdff2;--hot:#ffd6a6}
+:root[data-art=wave]{--bg:#0c3558;--field:#1d4a70;--ink:#f2f8fc;--soft:#cfe3f2;--hot:#9fd0ef}
+:root[data-art=dot]{color-scheme:light;--bg:#fff;--field:#efefef;--ink:#16110f;--soft:#57504c;--hot:#16110f;--hotink:#fff}
+:root[data-art=line]{color-scheme:light;--bg:#f1f2f2;--field:#e0e3e4;--ink:#1b1f22;--soft:#4b5357;--hot:#1b1f22;--hotink:#fff}
+:root[data-art=horizon]{color-scheme:light;--bg:#dfe9ec;--field:#f3f8f9;--ink:#16323a;--soft:#36545c;--hot:#a83214;--hotink:#fff}
+:root[data-art=moon]{--bg:#11151a;--field:#2a3138;--ink:#f3efe4;--soft:#cfcabb;--hot:#f0e6c8}
 :root[data-art=sprig]{color-scheme:light;--bg:#e2ebdd;--field:#f3f8f0;--ink:#1c3a27;--soft:#3a5945;--hot:#2c5a3c;--hotink:#fff}
 :root[data-art=mono]{--bg:#8c1230;--field:#a62a47;--soft:#ffe0e4;--hot:#fff}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 Vazirmatn,Tahoma,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.8 Vazirmatn,Tahoma,sans-serif;overflow-x:clip}
 main{max-width:1040px;margin:auto;padding:20px max(16px,4vw) 48px;display:grid;gap:16px 48px;justify-items:center}
 #story{display:block;aspect-ratio:9/16;height:min(66vh,calc((100vw - 32px)*16/9));height:min(66svh,calc((100vw - 32px)*16/9));border-radius:14px;box-shadow:0 0 0 2px var(--field)}
-h1{font:400 40px/1.1 Lalezar,Vazirmatn,sans-serif;margin:0}
+h1{font:400 28px/1.1 Lalezar,Vazirmatn,sans-serif;margin:0}
 .side{width:100%;max-width:440px;display:grid;gap:18px}
 .intro p{margin:4px 0 0;color:var(--soft)}
 button,label,summary,select{cursor:pointer}
-button,input[type=text],input[type=search]{font:inherit;min-height:48px;border-radius:10px;border:0;padding:8px 16px;color:var(--ink);background:var(--field)}
+button,input[type=text],input[type=search]{font:inherit;min-height:44px;border-radius:8px;border:0;padding:6px 14px;color:var(--ink);background:var(--field)}
 button:hover{filter:brightness(1.12)}button:active{transform:translateY(1px)}
 button:disabled{cursor:not-allowed;opacity:.55}
 :focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-#draw{background:var(--hot);color:var(--hotink);font-weight:800;font-size:19px;min-height:58px;width:100%}
+#draw{background:var(--hot);color:var(--hotink);font-weight:700;font-size:16px;min-height:50px;width:100%}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-#status{margin:0;min-height:1.8em;color:var(--soft);font-size:15px}
-fieldset{border:0;margin:0;padding:0}legend,.lab{padding:0;font-weight:700;display:block;margin-bottom:6px}
-.arts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px 8px}
-.arts label{position:relative;border-radius:10px;text-align:center;font-weight:700;font-size:14px;line-height:1.9}
-.arts canvas{position:static;width:100%;height:auto;aspect-ratio:1;border-radius:8px;outline:1px solid var(--field)}
+#status{margin:0;color:var(--soft);font-size:14px}#status:empty{display:none}
+fieldset{border:0;margin:0;padding:0}legend,.lab{padding:0;font-weight:600;font-size:14px;color:var(--soft);display:block;margin:0 0 8px}
+.arts{display:flex;gap:10px;overflow-x:auto;padding:5px 5px 8px;margin-inline:-5px;scrollbar-width:thin;scrollbar-color:var(--field) transparent}
+.arts label{flex:0 0 62px;position:relative;border-radius:8px;text-align:center;font-weight:500;font-size:13px;line-height:1.9;white-space:nowrap}
+.arts canvas{display:block;margin-bottom:5px;width:100%;height:auto;aspect-ratio:1;border-radius:8px;outline:1px solid var(--field)}
 .arts label:hover{filter:brightness(1.12)}
-.arts label:has(:checked) canvas{outline:4px solid var(--hot);outline-offset:1px}
+.arts label:has(:checked) canvas{outline:2px solid var(--hot);outline-offset:2px}
 .arts label:has(:checked){text-decoration:underline;text-underline-offset:6px}
 .arts label:has(:focus-visible){outline:3px solid var(--ink);outline-offset:3px}
-.arts input{position:absolute;opacity:0;inset:0}[hidden]{display:none!important}#matchbox{margin-top:8px}#min-t{margin:16px 0 6px}
+.arts input{position:absolute;opacity:0;inset:0}[hidden]{display:none!important}.sizes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.sizes label{display:flex;gap:8px;align-items:center;justify-content:center;min-height:44px;border-radius:8px;background:var(--field)}
+.sizes input{accent-color:var(--hot);width:18px;height:18px;margin:0}.own{display:grid;gap:16px;padding-block:6px 14px}.more{border-top:1px solid var(--field)}.more details{border-bottom:1px solid var(--field)}#pick[open],#past[open]{padding-bottom:14px}
 input[type=text],input[type=search]{width:100%;font-size:16px}
 ::placeholder{color:var(--soft);opacity:1}
 .ticks{display:flex;flex-wrap:wrap;gap:4px 24px}
 .ticks label{display:flex;gap:10px;align-items:center;min-height:44px}
-.ticks input{width:22px;height:22px;accent-color:var(--hot)}
-summary{min-height:44px;display:list-item;font-weight:700;padding-block:8px}
+.ticks input{width:18px;height:18px;margin:0;accent-color:var(--hot)}
+summary{min-height:44px;display:list-item;font-weight:500;padding-block:9px}
 .list{display:grid;gap:6px;margin-top:8px;max-height:300px;overflow-y:auto;padding:4px}
-.list button{text-align:start;font-size:15px;line-height:1.7}
+.list button{text-align:start;font-size:14px;line-height:1.7}
 .list p{margin:4px 0;color:var(--soft)}
-footer{color:var(--soft);font-size:14px}a{color:inherit;text-underline-offset:4px}
+footer{color:var(--soft);font-size:13px}a{color:inherit;text-underline-offset:4px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 @media(min-width:680px){main{grid-template-columns:auto minmax(0,1fr);align-items:start;justify-content:center;padding-top:32px}
 #story{height:min(88vh,calc(46vw*16/9));position:sticky;top:24px}.side{grid-row:1/4;grid-column:2}}
@@ -77,14 +83,19 @@ footer{color:var(--soft);font-size:14px}a{color:inherit;text-underline-offset:4p
     <div id="spoken" class="sr" aria-live="polite"></div>
   </div>
   <div class="opts">
-    <fieldset><legend>حال و هوای استوری</legend><div class="arts" id="arts"></div>
-      <p class="lab" id="min-t">مینیمال، با خط ریز</p><div class="arts" id="arts-min" role="group" aria-labelledby="min-t"></div>
-      <div class="ticks" id="matchbox"><label><input type="checkbox" id="match" checked>رباعی هم به همین حال باشد</label></div></fieldset>
-    <div><label class="lab" for="who">فال به نامِ (اختیاری)</label><input type="text" id="who" maxlength="24" autocomplete="off" placeholder="مثلاً: مریم"></div>
-    <div class="ticks"><label><input type="checkbox" id="mean" checked>تعبیر روی استوری</label><label><input type="checkbox" id="date" checked>تاریخ امروز</label><label id="finebox"><input type="checkbox" id="fine">خط کوچک‌تر</label></div>
+    <div role="group" aria-labelledby="min-t"><p class="lab" id="min-t">مینیمال</p><div class="arts" id="arts-min"></div></div>
+    <div role="group" aria-labelledby="mood-t"><p class="lab" id="mood-t">نقاشی و حال و هوا</p><div class="arts" id="arts"></div>
+      <div class="ticks" id="matchbox"><label><input type="checkbox" id="match" checked>رباعی هم به همین حال باشد</label></div></div>
+    <div class="more">
+    <details id="own"><summary>شخصی‌سازی</summary><div class="own">
+      <fieldset><legend>اندازهٔ خط</legend><div class="sizes">
+        <label><input type="radio" name="size" id="size-s" value="s" checked>ریز</label><label><input type="radio" name="size" id="size-m" value="m">متوسط</label><label><input type="radio" name="size" id="size-l" value="l">درشت</label></div></fieldset>
+      <div><label class="lab" for="who">فال به نامِ (اختیاری)</label><input type="text" id="who" maxlength="24" autocomplete="off" placeholder="مثلاً: مریم"></div>
+      <div class="ticks"><label><input type="checkbox" id="mean" checked>تعبیر روی استوری</label><label><input type="checkbox" id="date" checked>تاریخ امروز</label></div></div></details>
     <details id="pick"><summary>انتخاب یک رباعی دلخواه</summary>
       <label class="lab" for="q">جست‌وجو در متن یا شماره</label><input type="search" id="q" autocomplete="off" placeholder="مثلاً: کوزه"><div class="list" id="found"></div></details>
     <details id="past"><summary>فال‌های قبلی من</summary><div class="list" id="old"></div></details>
+    </div>
   </div>
   <footer>متن رباعی‌ها از <a id="src" href="https://ganjoor.net/khayyam/robaee">گنجور</a>. تعبیرها برداشت آزاد این ابزار و برای سرگرمی است.</footer>
 </div>
